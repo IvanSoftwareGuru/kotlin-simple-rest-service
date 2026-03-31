@@ -1,0 +1,13 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: contract
+  datasource:
+    url: 'jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5455}/${DB_NAME:postgres}?currentSchema=test_service_kotlin'
+    username: ${DB_LOGIN:postgres}
+    password: ${DB_PASSWORD:postgres}
+  flyway:
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration}
+    default-schema: test_service_kotlin
